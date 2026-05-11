@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mostafa Mahmoud Amar - CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --dark: #0d0d0d;
+    --accent: #c8a96e;
+    --accent2: #e8c98a;
+    --light: #f5f0e8;
+    --gray: #6b6b6b;
+    --midgray: #2a2a2a;
+    --white: #ffffff;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+  }
+
+  /* LEFT SIDEBAR */
+  .layout {
+    display: grid;
+    grid-template-columns: 75mm 1fr;
+    min-height: 297mm;
+  }
+
+  .sidebar {
+    background: var(--dark);
+    color: var(--white);
+    padding: 40px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .photo-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .photo-frame {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    overflow: hidden;
+    box-shadow: 0 0 0 6px rgba(200,169,110,0.15);
+  }
+
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .name-block {
+    text-align: center;
+  }
+
+  .name-block h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.3;
+    letter-spacing: 0.5px;
+  }
+
+  .name-block .title {
+    font-size: 10px;
+    color: var(--accent);
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 5px;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0.4;
+  }
+
+  .section-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  /* CONTACT */
+  .contact-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .contact-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 10.5px;
+    color: #ccc;
+    line-height: 1.4;
+  }
+
+  .contact-list .icon {
+    color: var(--accent);
+    font-size: 11px;
+    margin-top: 1px;
+    min-width: 14px;
+  }
+
+  /* SKILLS */
+  .skill-item {
+    margin-bottom: 11px;
+  }
+
+  .skill-name {
+    font-size: 10.5px;
+    color: #ddd;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .skill-bar {
+    height: 3px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+  }
+
+  /* LANGUAGES */
+  .lang-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 9px;
+  }
+
+  .lang-name {
+    font-size: 10.5px;
+    color: #ddd;
+  }
+
+  .lang-dots {
+    display: flex;
+    gap: 4px;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+  }
+
+  .dot.filled {
+    background: var(--accent);
+  }
+
+  /* SOFT SKILLS */
+  .soft-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .soft-tag {
+    font-size: 9.5px;
+    color: var(--accent);
+    border: 1px solid rgba(200,169,110,0.35);
+    padding: 3px 8px;
+    border-radius: 20px;
+  }
+
+  /* MAIN CONTENT */
+  .main {
+    padding: 40px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  .main-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: 0.3px;
+    padding-bottom: 7px;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .main-section-title .icon {
+    color: var(--accent);
+    font-size: 13px;
+  }
+
+  /* SUMMARY */
+  .summary-text {
+    font-size: 11px;
+    color: #444;
+    line-height: 1.75;
+  }
+
+  /* EDUCATION */
+  .edu-item {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .edu-dot-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .edu-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--accent);
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  .edu-line {
+    width: 1px;
+    flex: 1;
+    background: rgba(200,169,110,0.25);
+    margin-top: 4px;
+  }
+
+  .edu-content {
+    flex: 1;
+    padding-bottom: 10px;
+  }
+
+  .edu-school {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--dark);
+  }
+
+  .edu-degree {
+    font-size: 10.5px;
+    color: var(--gray);
+    margin-top: 2px;
+  }
+
+  .edu-date {
+    font-size: 9.5px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 3px;
+  }
+
+  /* EXPERIENCE / PROJECTS */
+  .proj-item {
+    margin-bottom: 14px;
+    padding-left: 12px;
+    border-left: 2px solid var(--accent);
+  }
+
+  .proj-title {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--dark);
+  }
+
+  .proj-role {
+    font-size: 10px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  .proj-desc {
+    font-size: 10.5px;
+    color: #555;
+    line-height: 1.6;
+    margin-top: 5px;
+  }
+
+  /* ACHIEVEMENTS */
+  .achieve-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .achieve-card {
+    background: var(--dark);
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .achieve-icon {
+    font-size: 18px;
+    margin-top: 1px;
+  }
+
+  .achieve-info .rank {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .achieve-info .achieve-name {
+    font-size: 9.5px;
+    color: #bbb;
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  /* CERTS */
+  .cert-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cert-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 10.5px;
+    color: #444;
+  }
+
+  .cert-list .bullet {
+    color: var(--accent);
+    font-size: 12px;
+    margin-top: -1px;
+  }
+
+  @media print {
+    body { width: 210mm; }
+    .layout { min-height: 297mm; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="photo-wrap">
+      <div class="photo-frame">
+        <img src="me.png" alt="Mostafa Amar">
+      </div>
+      <div class="name-block">
+        <h1>Mostafa<br>Mahmoud Amar</h1>
+        <div class="title">Junior Developer &amp; Designer</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- CONTACT -->
+    <div>
+      <div class="section-label">Contact</div>
+      <ul class="contact-list">
+        <li><span class="icon">📧</span> tknown35@gmail.com</li>
+        <li><span class="icon">📱</span> +20 103 335 4280</li>
+        <li><span class="icon">📍</span> South Sinai, Egypt</li>
+        <li><span class="icon">🌐</span> mostafa-mahmoud-amar.github.io/Portfolio-Mostafa-Amar</li>
+        <li><span class="icon">🎵</span> TikTok: @el.zero.code</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- TECHNICAL SKILLS -->
+    <div>
+      <div class="section-label">Technical Skills</div>
+
+      <div class="skill-item">
+        <div class="skill-name"><span>HTML &amp; CSS</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name"><span>JavaScript</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name"><span>C++</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name"><span>Python (Basics)</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:55%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name"><span>SQL</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:50%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name"><span>Adobe Illustrator</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name"><span>Adobe Photoshop</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name"><span>MS Office Suite</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- LANGUAGES -->
+    <div>
+      <div class="section-label">Languages</div>
+      <div class="lang-item">
+        <span class="lang-name">Arabic</span>
+        <div class="lang-dots">
+          <div class="dot filled"></div><div class="dot filled"></div>
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+        </div>
+      </div>
+      <div class="lang-item">
+        <span class="lang-name">English</span>
+        <div class="lang-dots">
+          <div class="dot filled"></div><div class="dot filled"></div>
+          <div class="dot filled"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- SOFT SKILLS -->
+    <div>
+      <div class="section-label">Soft Skills</div>
+      <div class="soft-tags">
+        <span class="soft-tag">Teamwork</span>
+        <span class="soft-tag">Creativity</span>
+        <span class="soft-tag">Problem Solving</span>
+        <span class="soft-tag">Self-Learning</span>
+        <span class="soft-tag">Storytelling</span>
+        <span class="soft-tag">Leadership</span>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- SUMMARY -->
+    <section>
+      <div class="main-section-title"><span class="icon">👤</span> Profile</div>
+      <p class="summary-text">
+        A 17-year-old ambitious developer and graphic designer studying at We School of Applied Technology in Sinai (Year 2). Passionate about front-end development, UI design, and creative writing. Proven track record of excellence — ranked 4th nationally in graphic design and 1st in physical fitness at the governorate level. Driven to grow into full-stack development with a strong foundation in programming and design.
+      </p>
+    </section>
+
+    <!-- EDUCATION -->
+    <section>
+      <div class="main-section-title"><span class="icon">🎓</span> Education</div>
+
+      <div class="edu-item">
+        <div class="edu-dot-line">
+          <div class="edu-dot"></div>
+          <div class="edu-line"></div>
+        </div>
+        <div class="edu-content">
+          <div class="edu-school">We School of Applied Technology — Sinai</div>
+          <div class="edu-degree">Applied Technology Program · Chapter 2 Programming</div>
+          <div class="edu-date">2024 – Present · Year 2 (entering Year 3)</div>
+        </div>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-dot-line">
+          <div class="edu-dot"></div>
+        </div>
+        <div class="edu-content">
+          <div class="edu-school">Secondary School — South Sinai</div>
+          <div class="edu-degree">General Secondary Education</div>
+          <div class="edu-date">2022 – Present</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section>
+      <div class="main-section-title"><span class="icon">🚀</span> Projects</div>
+
+      <div class="proj-item">
+        <div class="proj-title">BlueBot Makers — Water Surface Cleaning Robot</div>
+        <div class="proj-role">Team Leader &amp; Presenter · IDEATech Competition</div>
+        <div class="proj-desc">Led a team to design and build a robot capable of operating on water surfaces to collect garbage. Represented the project at IDEATech and earned a placement award at the competition.</div>
+      </div>
+
+      <div class="proj-item">
+        <div class="proj-title">Personal Portfolio Website</div>
+        <div class="proj-role">Front-End Developer · HTML / CSS / JavaScript</div>
+        <div class="proj-desc">Designed and developed a personal portfolio from scratch showcasing projects, achievements, and contact info. Deployed on GitHub Pages.</div>
+      </div>
+
+      <div class="proj-item">
+        <div class="proj-title">Creative Writing — Story Collection</div>
+        <div class="proj-role">Author</div>
+        <div class="proj-desc">Authored multiple original stories including <em>Nimura's World</em> (flagship novel), <em>Happiness on the Rough Road</em>, <em>All Stories Have an End</em>, and <em>Space Star</em>.</div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section>
+      <div class="main-section-title"><span class="icon">🏆</span> Achievements</div>
+      <div class="achieve-grid">
+        <div class="achieve-card">
+          <div class="achieve-icon">🥇</div>
+          <div class="achieve-info">
+            <div class="rank">1st Place</div>
+            <div class="achieve-name">Physical Fitness · South Sinai Governorate Level</div>
+          </div>
+        </div>
+        <div class="achieve-card">
+          <div class="achieve-icon">🏅</div>
+          <div class="achieve-info">
+            <div class="rank">4th Nationwide</div>
+            <div class="achieve-name">Graphic Design · Three-Skills National Competition</div>
+          </div>
+        </div>
+        <div class="achieve-card">
+          <div class="achieve-icon">🤖</div>
+          <div class="achieve-info">
+            <div class="rank">IDEATech</div>
+            <div class="achieve-name">BlueBot Project · National Tech Competition</div>
+          </div>
+        </div>
+        <div class="achieve-card">
+          <div class="achieve-icon">📜</div>
+          <div class="achieve-info">
+            <div class="rank">Honored</div>
+            <div class="achieve-name">Governorate Recognition · Multiple Certificates</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section>
+      <div class="main-section-title"><span class="icon">📋</span> Certificates</div>
+      <ul class="cert-list">
+        <li><span class="bullet">▸</span> Graphic Design Certificate — Ranked 4th Nationally (Three-Skills Competition)</li>
+        <li><span class="bullet">▸</span> IT Certificate — Governorate Honor Award</li>
+        <li><span class="bullet">▸</span> Adobe Photoshop Certificate — Governorate Honor Award</li>
+        <li><span class="bullet">▸</span> MS Office Suite (Word, Excel, PowerPoint) — Governorate Accredited</li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>
